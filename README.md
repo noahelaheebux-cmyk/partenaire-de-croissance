@@ -1,1 +1,1 @@
-# partenaire-de-croissance-IA
+# partenaire-de-croissance
