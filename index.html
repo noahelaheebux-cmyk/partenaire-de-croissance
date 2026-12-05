@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Guide · Générer de nouvelles opportunités de chantiers</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--card:#141416;--line:#28282b;--text:#eee;--mute:#9a9a9f;--accent:#c8a66c;--blue:#78bfdf;--green:#64c38b;--purple:#bc91ed;--serif:'Instrument Serif',Georgia,serif;--sans:Inter,Arial,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+html{background:#080809}
+body{margin:0;color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+.app{max-width:440px;margin:0 auto;background:var(--bg);min-height:100dvh;border-left:1px solid #1b1b1e;border-right:1px solid #1b1b1e;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 12px;background:rgba(11,11,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1b1b1e}
+.brand{color:var(--accent);letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:700}
+.pill{border:1px solid var(--line);color:var(--mute);font-size:11px;padding:4px 10px;border-radius:20px}
+main{padding:0 20px}
+section{padding-top:30px;scroll-margin-top:70px}
+.eyebrow{color:var(--accent);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;display:block}
+h1{font:400 40px/1.05 var(--serif);letter-spacing:-.8px;margin:12px 0 14px}
+h2{font:400 30px/1.1 var(--serif);letter-spacing:-.4px;margin:8px 0 12px}
+h1 em,h2 em{color:var(--accent);font-style:italic}
+h3{font-size:15.5px;margin:0 0 5px;font-weight:600;line-height:1.35}
+p{margin:0 0 10px}
+.lead{color:#b6b4b1;font-size:15.5px;line-height:1.65}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
+.card p{color:var(--mute);font-size:13.5px;margin:0}
+.ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c,var(--accent)) 15%,transparent);color:var(--c,var(--accent))}
+.ico svg,.note svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rowc{display:flex;gap:14px;align-items:flex-start}
+.rowc>div:last-child{min-width:0}
+.hero-card{background:linear-gradient(120deg,#201c15,#141416);border:1px solid #473b29;border-radius:20px;padding:18px;margin:18px 0 10px}
+.hero-card h2{margin-top:10px;font-size:26px}
+.hero-card p{color:#c2bfbb;font-size:14px;margin:0}
+.callout{border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0 6px;color:#c9c6c2;font-size:14px}
+.callout b{color:var(--accent);font-weight:600}
+.note{display:flex;gap:11px;align-items:flex-start;background:#292318;border:1px solid #5a4930;border-radius:16px;padding:14px;color:#d9c8a4;font-size:13.5px;margin:6px 0 12px}
+.note svg{color:var(--accent);margin-top:2px}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0}
+.diagram svg{display:block;width:100%;height:auto}
+.cap{color:#6f6f74;font-size:11px;text-align:center;margin:6px 0 0}
+/* timeline */
+.tl{position:relative;margin:18px 0 6px}
+.tl::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:linear-gradient(#34343a,#34343a)}
+.st{position:relative;display:flex;gap:14px;margin-bottom:10px}
+.dot{width:39px;height:39px;border-radius:50%;flex:none;display:grid;place-items:center;background:#0e0e10;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);font:400 20px var(--serif);z-index:1}
+.st .card{flex:1;margin:0;min-width:0}
+.st.key .card{border-color:#473b29;background:linear-gradient(160deg,#1d1a14,#141416)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);padding:2px 9px;border-radius:20px;margin-bottom:8px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #252528;color:#a9a6a2;font-size:13.5px}
+.list li:last-child{border:0}
+.list i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);margin-top:8px}
+.list b{color:var(--text);font-weight:600}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.mini .card{margin:0;padding:14px}
+.mini .eyebrow{margin-bottom:6px}
+.limit{background:#17120f;border:1px solid #3a2a22;border-radius:20px;padding:18px;margin:14px 0}
+.limit h3{color:#e0a98f;margin-bottom:8px}
+.limit p{color:#b9aaa2;font-size:13.5px}
+.final{text-align:center;padding:24px 18px;margin-top:22px}
+.final h2{font-size:27px}
+.final p{color:var(--mute);font-size:13.5px}
+.sub{font:400 24px var(--serif);margin:26px 0 8px}
+/* tab bar */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);z-index:30;display:flex;background:rgba(14,14,16,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #222;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.tab{flex:1;background:none;border:0;color:#85858a;font:500 10px var(--sans);display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;min-height:48px;cursor:pointer;transition:color .2s}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=true]{color:var(--accent)}
+.tab:active{transform:scale(.94)}
+@media(min-width:480px){.app{margin-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><span class="brand">Guide</span><span class="pill">Entreprises du bâtiment</span></header>
+<main>
+
+<section id="accueil">
+  <span class="eyebrow">Générer de nouvelles opportunités de chantiers</span>
+  <h1>Plus d’opportunités. <em>Plus de demandes</em> de chantiers.</h1>
+  <p class="lead">Un système de prospection publicitaire conçu pour aider les entreprises du bâtiment à attirer de nouveaux prospects. L’objectif : vous aider à recevoir de nouvelles demandes de personnes susceptibles d’avoir besoin de vos services.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 340 120" role="img" aria-label="Une publicité locale attire des personnes qui deviennent des demandes pour votre entreprise">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#c8a66c" stroke-width="1.8" stroke-linecap="round"/></marker></defs>
+      <g fill="none" stroke="#3a3a3f" stroke-width="1.1"><circle cx="40" cy="56" r="18"/><circle cx="40" cy="56" r="32" stroke-dasharray="3 4"/></g>
+      <circle cx="40" cy="56" r="6" fill="#c8a66c"/>
+      <g fill="#78bfdf"><circle cx="22" cy="30" r="3"/><circle cx="62" cy="38" r="3"/><circle cx="18" cy="80" r="3"/><circle cx="64" cy="82" r="3"/></g>
+      <text x="40" y="112" text-anchor="middle" font-family="Inter,Arial" font-size="9.5" fill="#9a9a9f">Votre zone</text>
+      <path d="M82 56H112" stroke="#c8a66c" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="118" y="26" width="96" height="60" rx="14" fill="#141416" stroke="#473b29"/>
+      <text x="166" y="52" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="600" fill="#eee">Publicité</text>
+      <text x="166" y="68" text-anchor="middle" font-family="Inter,Arial" font-size="9" fill="#9a9a9f">Facebook · Instagram</text>
+      <path d="M220 56H248" stroke="#c8a66c" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="254" y="26" width="80" height="60" rx="14" fill="#292318" stroke="#5a4930"/>
+      <text x="294" y="52" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="600" fill="#e1c38e">Demandes</text>
+      <text x="294" y="68" text-anchor="middle" font-family="Inter,Arial" font-size="9" fill="#b9a073">pour vous</text>
+    </svg>
+  </div>
+
+  <h2 class="sub">Vous reconnaissez-vous dans l’une de ces situations ?</h2>
+  <div class="card rowc"><div class="ico" style="--c:var(--accent)"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 4-7 5 5"/><path d="M3 21h18"/></svg></div><div><h3>Un carnet de commandes irrégulier</h3><p>Certains mois sont bien remplis, d’autres beaucoup moins. Il devient difficile d’anticiper l’activité.</p></div></div>
+  <div class="card rowc"><div class="ico" style="--c:var(--blue)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><h3>Trop peu de nouvelles demandes</h3><p>Vous comptez surtout sur le bouche-à-oreille, les recommandations ou les clients habituels.</p></div></div>
+  <div class="card rowc"><div class="ico" style="--c:var(--purple)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Pas assez de temps pour prospecter</h3><p>Entre les chantiers, les déplacements et la gestion quotidienne, chercher de nouveaux clients passe souvent au second plan.</p></div></div>
+  <div class="card rowc"><div class="ico" style="--c:var(--green)"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h3>Une visibilité limitée</h3><p>Des personnes de votre région pourraient avoir besoin de vos services sans savoir que votre entreprise existe.</p></div></div>
+  <div class="callout"><b>Le constat :</b> attendre uniquement que les clients vous trouvent ne permet pas toujours de générer un flux régulier de nouvelles opportunités. Il est possible d’aller activement à leur rencontre.</div>
+</section>
+
+<section id="solution">
+  <span class="eyebrow">La solution</span>
+  <h2>Attirer des prospects grâce à <em>Meta</em></h2>
+  <p class="lead">J’utilise les plateformes publicitaires de Meta, principalement Facebook et Instagram, pour présenter vos services à des personnes situées dans votre zone d’intervention et susceptibles d’être intéressées par vos prestations.</p>
+
+  <div class="hero-card">
+    <span class="eyebrow">Notre approche</span>
+    <h2>Pas uniquement diffuser des publicités.</h2>
+    <p>Nous cherchons à structurer le parcours qui transforme une personne intéressée en une opportunité commerciale exploitable.</p>
+  </div>
+
+  <div class="tl">
+    <div class="st" style="--c:var(--blue)"><div class="dot">1</div><div class="card"><span class="tag">Attirer</span><h3>Attirer de nouveaux prospects grâce à Meta</h3><p>Une publicité locale présente vos services aux bonnes personnes.</p></div></div>
+    <div class="st" style="--c:var(--purple)"><div class="dot">2</div><div class="card"><span class="tag">Collecter</span><h3>Collecter leurs coordonnées et leurs besoins</h3><p>Un formulaire ou un parcours adapté recueille l’essentiel.</p></div></div>
+    <div class="st key" style="--c:var(--accent)"><div class="dot">3</div><div class="card"><span class="tag">Qualifier</span><h3>Qualifier les demandes selon vos critères</h3><p>Zone, type de travaux, projet : on garde ce qui compte pour vous.</p></div></div>
+    <div class="st" style="--c:var(--green)"><div class="dot">4</div><div class="card"><span class="tag">Transmettre</span><h3>Vous transmettre les opportunités pertinentes</h3><p>Pour que vous puissiez concrétiser de nouveaux chantiers.</p></div></div>
+  </div>
+
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span><b>Précision :</b> selon les besoins de votre entreprise, le dispositif peut également intégrer des mécanismes de relance et de suivi automatisés.</span></div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 320 150" role="img" aria-label="Entonnoir : personnes touchées, demandes reçues, demandes qualifiées">
+      <rect x="6" y="8" width="308" height="36" rx="12" fill="#141c21" stroke="#2c3f49"/>
+      <text x="22" y="30" font-family="Inter,Arial" font-size="11.5" font-weight="600" fill="#78bfdf">Personnes touchées</text>
+      <rect x="40" y="54" width="240" height="36" rx="12" fill="#1c1824" stroke="#43375a"/>
+      <text x="56" y="76" font-family="Inter,Arial" font-size="11.5" font-weight="600" fill="#bc91ed">Demandes reçues</text>
+      <rect x="74" y="100" width="172" height="36" rx="12" fill="#292318" stroke="#5a4930"/>
+      <text x="90" y="122" font-family="Inter,Arial" font-size="11.5" font-weight="600" fill="#e1c38e">Demandes qualifiées</text>
+    </svg>
+    <p class="cap">Schéma illustratif, sans valeurs chiffrées</p>
+  </div>
+</section>
+
+<section id="methode">
+  <span class="eyebrow">En pratique</span>
+  <h2>Concrètement, comment ça <em>fonctionne</em> ?</h2>
+  <div class="card rowc"><div class="ico" style="--c:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><div><h3>1. Définir votre cible</h3><p>Nous déterminons ensemble les types de clients recherchés, les services à mettre en avant et la zone géographique dans laquelle vous intervenez.</p></div></div>
+  <div class="card rowc"><div class="ico" style="--c:var(--purple)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8M12 17v4"/></svg></div><div><h3>2. Créer une campagne publicitaire</h3><p>Une publicité présente clairement votre entreprise, vos services et invite les personnes intéressées à demander des informations ou un devis.</p></div></div>
+  <div class="card rowc"><div class="ico" style="--c:var(--accent)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div><h3>3. Recevoir et qualifier les demandes</h3><p>Les personnes qui réagissent peuvent laisser leurs coordonnées et préciser leur besoin via un formulaire ou un parcours de contact adapté. Les demandes sont ensuite qualifiées selon vos critères.</p></div></div>
+  <div class="card rowc"><div class="ico" style="--c:var(--green)"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></div><div><h3>4. Vous transmettre les opportunités</h3><p>Les demandes pertinentes vous sont transmises afin que vous puissiez reprendre contact, échanger avec le prospect et, si cela correspond, proposer un devis.</p></div></div>
+
+  <div class="hero-card">
+    <span class="eyebrow">Un exemple simple</span>
+    <p style="margin-top:8px">Votre entreprise installe des systèmes de sécurité dans la région. Une publicité Facebook ou Instagram met en avant ce service auprès d’une audience locale. Une personne intéressée remplit un formulaire en indiquant ses coordonnées et son besoin. Vous recevez sa demande et pouvez la contacter pour discuter du projet.</p>
+  </div>
+  <div class="callout"><b>À retenir :</b> la publicité permet de générer des demandes et de créer des occasions de contact. Elle ne transforme pas automatiquement chaque demande en devis accepté ou en chantier signé.</div>
+</section>
+
+<section id="role">
+  <span class="eyebrow">Mon rôle</span>
+  <h2>Construire et piloter votre <em>acquisition</em></h2>
+  <p class="lead">Je ne suis pas une plateforme qui revend des listes de contacts, ni une entreprise qui vous promet des chantiers déjà signés. Mon travail consiste à mettre en place et à gérer un dispositif adapté à votre activité pour attirer de nouvelles demandes et en faire des opportunités exploitables.</p>
+
+  <div class="mini">
+    <div class="card"><span class="eyebrow" style="color:var(--blue)">Stratégie</span><p>Cible, zone géographique et service à promouvoir.</p></div>
+    <div class="card"><span class="eyebrow" style="color:var(--purple)">Campagnes</span><p>Création et configuration des publicités Facebook et Instagram.</p></div>
+    <div class="card"><span class="eyebrow">Collecte et qualification</span><p>Parcours de demande, tri selon vos critères.</p></div>
+    <div class="card"><span class="eyebrow" style="color:var(--green)">Suivi</span><p>Suivi des campagnes et ajustements selon les résultats.</p></div>
+  </div>
+
+  <h2 class="sub">Ce que vous pouvez attendre de moi</h2>
+  <div class="card" style="padding:4px 16px">
+    <ul class="list">
+      <li><i style="--c:var(--blue)"></i><span><b>Un cadre défini avant le lancement.</b> Nous validons ensemble la zone ciblée, les services promus, le budget publicitaire et les modalités de la campagne.</span></li>
+      <li><i style="--c:var(--purple)"></i><span><b>Une gestion réelle des campagnes.</b> Je m’occupe de leur mise en place et de leur suivi selon ce qui a été convenu.</span></li>
+      <li><i style="--c:var(--accent)"></i><span><b>De la transparence.</b> Vous savez quelles campagnes sont diffusées et pouvez consulter les résultats disponibles : demandes reçues, coûts et interactions.</span></li>
+      <li><i style="--c:var(--green)"></i><span><b>Des ajustements.</b> Si les résultats observés le nécessitent, les campagnes peuvent être adaptées pour améliorer leur fonctionnement.</span></li>
+    </ul>
+  </div>
+
+  <div class="limit">
+    <h3>Ce que je ne peux pas garantir</h3>
+    <p>Je ne peux pas garantir un nombre précis de demandes, de devis acceptés ou de chantiers signés. Les résultats dépendent notamment de la demande dans votre région, de votre secteur, du budget publicitaire, de l’offre proposée et de votre capacité à recontacter les prospects et à conclure les ventes.</p>
+    <p style="margin:0;color:#e3d2c8">Mon engagement porte sur le travail réalisé et le suivi des campagnes. La signature d’un chantier reste une décision du prospect et dépend aussi de votre processus commercial.</p>
+  </div>
+
+</section>
+
+<section id="frais">
+  <span class="eyebrow">Les frais</span>
+  <h2>Un budget <em>clair</em>, en trois postes</h2>
+  <p class="lead">Il est important que les choses soient transparentes dès le départ. Voici comment se répartissent les frais.</p>
+
+  <div class="tl">
+    <div class="st" style="--c:var(--blue)"><div class="dot">1</div><div class="card"><span class="tag">Au démarrage</span><h3>Des frais de mise en place</h3><p>Pour construire votre dispositif d’acquisition.</p></div></div>
+    <div class="st" style="--c:var(--accent)"><div class="dot">2</div><div class="card"><span class="tag">Chaque mois</span><h3>Un accompagnement mensuel</h3><p>Pour gérer les campagnes publicitaires, suivre les résultats et les optimiser.</p></div></div>
+    <div class="st" style="--c:var(--green)"><div class="dot">3</div><div class="card"><span class="tag">Distinct</span><h3>Un budget publicitaire</h3><p>Séparé des frais ci-dessus, directement consacré à Facebook et Instagram.</p></div></div>
+  </div>
+
+  <div class="hero-card">
+    <span class="eyebrow">L’idée</span>
+    <p style="margin-top:8px">L’idée n’est pas simplement de vous facturer des publicités, mais de mettre en place un système qui vous permette de recevoir régulièrement de nouvelles demandes de prospects dans votre zone d’intervention.</p>
+  </div>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Nous pouvons également adapter le fonctionnement selon vos besoins, notamment si vous souhaitez intégrer la qualification ou le suivi automatisé des demandes.</span></div>
+
+  <div class="card final" style="background:linear-gradient(120deg,#201c15,#141416);border-color:#473b29">
+    <span class="eyebrow">En résumé</span>
+    <h2 style="margin-top:10px">Vous réalisez les chantiers.<br><em>Je structure votre acquisition.</em></h2>
+    <p>Je mets en place un système pour attirer de nouvelles demandes, les qualifier et vous les transmettre. L’objectif est de vous donner davantage d’occasions d’échanger avec des clients potentiels, sans vous promettre un résultat commercial que personne ne peut contrôler à votre place.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<nav class="tabbar" aria-label="Navigation du guide">
+  <button class="tab" data-t="accueil" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Accueil</button>
+  <button class="tab" data-t="solution"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Solution</button>
+  <button class="tab" data-t="methode"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6"/></svg>Méthode</button>
+  <button class="tab" data-t="role"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Mon rôle</button>
+  <button class="tab" data-t="frais"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg>Frais</button>
+</nav>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),
+      secs=tabs.map(function(t){return document.getElementById(t.dataset.t)});
+  function set(id){tabs.forEach(function(t){t.setAttribute('aria-current',t.dataset.t===id?'true':'false')})}
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    var el=document.getElementById(t.dataset.t);
+    if(t.dataset.t==='accueil'){window.scrollTo({top:0,behavior:'smooth'})}else{el.scrollIntoView({behavior:'smooth',block:'start'})}
+    set(t.dataset.t);
+  })});
+  function onScroll(){
+    var y=window.scrollY+window.innerHeight*0.35,cur=secs[0].id;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=secs[secs.length-1].id;
+    set(cur);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
